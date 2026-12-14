@@ -14,7 +14,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Spline+Sans+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-jv.svg">
 <link rel="alternate icon" href="icons/favicon-jv.svg">
 <meta name="description" content="Jasper Valk is an AI Engineer, Data Scientist, co-founder of inklaretaal, and founder of SubsidieMatch. He builds production AI products from first idea to launch.">
@@ -41,10 +41,8 @@
     --button-border: rgba(247, 235, 226, 0.16);
     --m-zwart: #181213;
     --korrel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='k' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.6' intercept='-.8'/%3E%3CfeFuncG type='linear' slope='2.6' intercept='-.8'/%3E%3CfeFuncB type='linear' slope='2.6' intercept='-.8'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E");
-    /* Dark = technical instrument: one grotesque for display + body */
-    --font-display: 'Instrument Sans', system-ui, sans-serif;
-    --font-body: 'Instrument Sans', system-ui, sans-serif;
-    --font-mono: 'Spline Sans Mono', ui-monospace, monospace;
+    /* One family for everything, in both themes. Labels are sentences, not uppercase mono. */
+    --font: 'Instrument Sans', system-ui, sans-serif;
     --section-gap: 96px;
 }
 html[data-theme="light"] {
@@ -63,15 +61,13 @@ html[data-theme="light"] {
     --button-bg: #181213;
     --button-fg: #ffffff;
     --button-border: rgba(24, 18, 19, 0.14);
-    /* Light = editorial: an actual newspaper serif carries the headings */
-    --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 html { scroll-behavior: smooth; }
 body {
     position: relative;
     background: var(--bg);
     color: var(--fg);
-    font-family: var(--font-body);
+    font-family: var(--font);
     font-size: 16px;
     line-height: 1.65;
     font-feature-settings: "kern", "liga", "calt";
@@ -109,7 +105,6 @@ body {
     }
 }
 .intro h1 {
-    font-family: var(--font-display);
     font-size: clamp(2.5rem, 4.4vw, 3.5rem);
     font-weight: 600;
     line-height: 1;
@@ -145,10 +140,7 @@ body {
     align-items: center;
     gap: 8px;
     margin-bottom: 22px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--accent);
     text-decoration: none;
 }
@@ -240,14 +232,11 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 16px;
-    padding: 8px 0;
+    padding: 5px 0;
     color: var(--fg-muted);
     text-decoration: none;
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 15px;
     font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
     transition: color 0.24s ease, transform 0.24s ease;
 }
 .nav-item .ind-static {
@@ -298,11 +287,8 @@ body {
     padding: 0 14px 0 12px;
     gap: 8px;
     margin-left: 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 14.5px;
     font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: var(--fg);
     border: 1px solid var(--fg-muted);
     border-radius: 0;
@@ -332,12 +318,10 @@ body {
 
 .section-label {
     display: none;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--fg-muted);
     margin-bottom: 24px;
+    font-weight: 600;
 }
 @media (max-width: 1023px) {
     .section-label {
@@ -350,13 +334,17 @@ body {
     }
 }
 
+/* On a phone the label would repeat the heading right under it */
+@media (max-width: 1023px) {
+    #inklaretaal .section-label, #featured .section-label { display: none; }
+}
+
 /* Section heading anchor target — accounts for sticky label */
 .section { scroll-margin-top: 96px; }
 .entry[id] { scroll-margin-top: 72px; }
 
 /* Featured / SubsidieMatch */
 .featured h2 {
-    font-family: var(--font-display);
     font-size: 24px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -396,71 +384,51 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
 .featured .badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 14px;
+    gap: 4px 10px;
     margin-bottom: 28px;
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: 14px;
     color: var(--fg-soft);
 }
 .featured .badges strong { color: var(--fg); font-weight: 500; }
-.featured .badges span { color: var(--fg-faint); margin-right: 4px; }
+.featured .badges span { color: var(--fg-faint); }
 @media (max-width: 480px) {
     .featured .badges {
         gap: 4px 8px;
-        font-size: 11px;
     }
-    .featured .badges span { margin-right: 0; }
 }
 .featured .stat-line {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 22px;
     margin-bottom: 28px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--fg-soft);
     font-variant-numeric: tabular-nums;
 }
 .featured .stat-line strong { color: var(--fg); font-weight: 500; }
 .featured .stat-line .sep { color: var(--fg-faint); }
 
-.dive-list { list-style: none; display: flex; flex-direction: column; gap: 4px; counter-reset: dive; margin-top: 8px; }
+.dive-list { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .dive-list li {
-    display: grid;
-    grid-template-columns: 36px 1fr;
-    gap: 18px;
     padding: 18px 0;
     border-top: 1px solid var(--divider);
 }
-.dive-list li::before {
-    counter-increment: dive;
-    content: counter(dive, decimal-leading-zero);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--fg-muted);
-    letter-spacing: 0.08em;
-    padding-top: 4px;
-    font-variant-numeric: tabular-nums;
-}
 .dive-list h3 {
-    font-family: var(--font-display);
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 6px;
     letter-spacing: -0.005em;
 }
-.dive-list p { font-size: 14.5px; color: var(--fg-soft); }
+.dive-list p { font-size: 14.5px; color: var(--fg-soft); max-width: 52ch; }
 .dive-list p strong { color: var(--accent); font-weight: 500; }
-.dive-list .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .stack-line {
     margin-top: 32px;
     padding: 18px 22px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
     color: var(--fg-muted);
-    line-height: 1.85;
-    border: 1px dashed var(--divider);
+    line-height: 1.8;
+    border: 1px solid var(--divider);
     border-radius: 4px;
     position: relative;
     overflow: hidden;
@@ -516,16 +484,12 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
 .entry.has-preview:hover .entry-main p { opacity: 0; }
 
 .entry-side {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 14px;
     color: var(--fg-muted);
-    padding-top: 4px;
+    padding-top: 2px;
     transition: color 0.3s ease;
 }
 .entry-main h3 {
-    font-family: var(--font-display);
     font-size: 17px;
     font-weight: 600;
     color: var(--fg);
@@ -559,10 +523,8 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
 .entry-main p a:hover { color: var(--accent); }
 .entry-main .tags { display: flex; flex-wrap: wrap; gap: 16px; }
 .entry-main .tag {
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--accent);
-    letter-spacing: 0.04em;
     transition: color 0.3s ease;
 }
 
@@ -571,7 +533,6 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
     content: "↗";
     display: inline-block;
     margin-left: 0.32em;
-    font-family: var(--font-mono);
     font-size: 0.85em;
     color: var(--fg-muted);
     transition: color 0.2s ease;
@@ -592,7 +553,6 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
 
 /* Newsletter */
 .newsletter h2 {
-    font-family: var(--font-display);
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -641,12 +601,11 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 13px;
     color: var(--fg-faint);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
+/* Middots need more air in this face than its word space gives */
+.intro .role, .stack-line, .entry-side, .demo-meta, .inkl-source, .inkl-meta { word-spacing: 0.08em; }
 .footer-text { color: var(--fg-muted); }
 .footer { flex-wrap: wrap; }
 .footer-link {
@@ -677,19 +636,15 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent);
 }
 .version-dot { width: 9px; height: 9px; }
-.versions { counter-reset: version; }
 .versions h2 {
-    font-family: var(--font-display);
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.02em;
     margin-bottom: 8px;
 }
 .versions-lede { color: var(--fg-soft); font-size: 14.5px; max-width: 56ch; margin-bottom: 20px; }
-.versions .entry { counter-increment: version; }
-.versions .entry-side { display: flex; align-items: center; align-self: start; gap: 10px; }
-.versions .entry-side::before { content: counter(version, decimal-leading-zero); }
-.versions .entry .version-dot { order: 2; }
+/* As tall as the heading's line, so the dot sits level with the name */
+.versions .entry-side { display: flex; align-items: center; align-self: start; height: 1.6em; padding-top: 0; font-size: 17px; }
 /* The whole row opens the version, so the whole row shows focus */
 .versions .entry-main h3 a::before { content: ''; position: absolute; inset: 0; }
 .versions .entry-main h3 a:focus-visible { outline: none; }
@@ -698,7 +653,6 @@ html[data-theme="dark"] .brand-mark--invert { filter: invert(1); opacity: 0.82; 
     content: "→";
     display: inline-block;
     margin-left: 0.4em;
-    font-family: var(--font-mono);
     font-size: 0.85em;
     color: var(--fg-muted);
     transition: color 0.2s ease, transform 0.2s ease;
@@ -789,7 +743,6 @@ html[data-theme="light"] .theme-toggle .moon { display: block; }
     border: 1px solid var(--d-border-strong);
     box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
     color: var(--d-fg);
-    font-family: var(--font-mono);
     text-decoration: none;
     overflow: hidden;
     transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
@@ -866,10 +819,10 @@ html[data-theme="dark"] .demo-pane::after {
     transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .demo-frame.is-running .demo-pane-icon--accent { opacity: 1; transform: scale(1); transition-delay: 2150ms; }
-.demo-pane-title { flex: 1; color: var(--d-fg); font-size: 0.76rem; font-weight: 500; }
+.demo-pane-title { flex: 1; color: var(--d-fg); font-size: 14px; font-weight: 500; }
 .demo-pane-badge {
-    font-size: 0.56rem; font-weight: 600;
-    letter-spacing: 0.16em; text-transform: uppercase;
+    font-size: 12px; font-weight: 500;
+    
     color: var(--d-fg-muted);
     padding: 2px 6px; border-radius: 3px;
     background: var(--d-surface-soft); border: 1px solid var(--d-border);
@@ -885,19 +838,19 @@ html[data-theme="dark"] .demo-pane::after {
     display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
     padding: 4px 7px; border-radius: 6px;
     background: var(--d-surface-soft); border: 1px solid transparent;
-    font-size: 0.72rem; color: var(--d-fg-soft);
+    font-size: 13px; color: var(--d-fg-soft);
     opacity: 0; transform: translateY(6px);
 }
 .demo-line--result { color: var(--d-fg); }
 .demo-line-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .demo-line-scheme {
     flex-shrink: 0;
-    min-width: 34px; height: 16px;
+    min-width: 34px; height: 18px;
     padding: 0 5px; border-radius: 3px;
     background: var(--d-surface);
     color: var(--d-fg-soft);
-    font-size: 0.56rem; font-weight: 700;
-    letter-spacing: 0.04em; text-transform: uppercase;
+    font-size: 12px; font-weight: 600;
+    
     display: inline-flex; align-items: center; justify-content: center;
 }
 .demo-line-value { flex-shrink: 0; color: var(--d-fg); font-variant-numeric: tabular-nums; font-weight: 500; }
@@ -907,12 +860,12 @@ html[data-theme="dark"] .demo-pane::after {
     display: flex; align-items: baseline; justify-content: space-between;
     margin-top: auto;
     padding: 10px 8px 3px;
-    border-top: 1px dashed var(--d-border-strong);
+    border-top: 1px solid var(--d-border-strong);
     opacity: 0; transform: translateY(6px);
 }
-.demo-total-label { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--d-fg-muted); }
+.demo-total-label { font-size: 13px; color: var(--d-fg-muted); }
 .demo-total-value { color: var(--d-money); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.demo-meta { padding: 0 8px; font-size: 0.64rem; color: var(--d-fg-muted); opacity: 0; transform: translateY(6px); }
+.demo-meta { padding: 0 8px; font-size: 12px; color: var(--d-fg-muted); opacity: 0; transform: translateY(6px); }
 
 .demo-connector { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 4px; position: relative; }
 .demo-connector-track {
@@ -937,8 +890,8 @@ html[data-theme="dark"] .demo-pane::after {
     opacity: 0;
 }
 .demo-connector-label {
-    font-size: 0.56rem; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--d-fg-muted);
+    font-size: 12px; 
+    color: var(--d-fg-muted);
 }
 
 @keyframes demoLineIn { to { opacity: 1; transform: translateY(0); } }
@@ -992,75 +945,19 @@ html[data-theme="dark"] .demo-frame.is-running .demo-pane::after { animation: de
 }
 
 /* ============================================================
-   THEME PERSONALITIES
-   Light reads as print: newspaper serif headings, a masthead rule,
-   italic bylines, "1." numbering and rules instead of boxes.
-   Dark reads as instrument: one grotesque, uppercase mono metadata,
-   zero-padded "01" numbering, dashed panels.
+   THEMES
+   Both themes share one typeface and one layout. Light is day on paper: rules and square
+   corners. Dark is evening light, with cards that float above it.
    ============================================================ */
 
-/* ---------- LIGHT: editorial / newspaper ---------- */
-html[data-theme="light"] .intro h1::after {
-    content: '';
-    display: block;
-    max-width: 268px;
-    height: 3px;
-    margin-top: 12px;
-    border-top: 2px solid var(--fg);
-    border-bottom: 1px solid var(--fg);
-}
-html[data-theme="light"] .intro .role {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: 19px;
-    letter-spacing: 0;
-}
-/* The lede becomes a standfirst — set in the serif, like a deck under a headline */
-html[data-theme="light"] .featured .lede {
-    font-family: var(--font-display);
-    font-size: 18.5px;
-    line-height: 1.5;
-    color: var(--fg-soft);
-}
-html[data-theme="light"] .featured .badges {
-    font-family: var(--font-display);
-    font-size: 14.5px;
-    letter-spacing: 0;
-}
-/* Dates read as datelines rather than machine labels */
-html[data-theme="light"] .entry-side {
-    font-family: var(--font-display);
-    font-size: 13.5px;
-    text-transform: none;
-    letter-spacing: 0;
-}
+/* ---------- LIGHT ---------- */
 /* Print does not blink: the live marker is a set square, not a pulsing LED */
-html[data-theme="light"] .launch-pill {
-    font-family: var(--font-display);
-    font-size: 14px;
-    text-transform: none;
-    letter-spacing: 0;
-    gap: 5px;
-}
 html[data-theme="light"] .launch-pill::before {
     width: 7px;
     height: 7px;
     border-radius: 0;
     box-shadow: none;
     animation: none;
-}
-html[data-theme="light"] .featured .badges strong { font-weight: 500; }
-/* Plain "1." in the newspaper serif, right-aligned against the text column */
-html[data-theme="light"] .dive-list li::before {
-    content: counter(dive) ".";
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 400;
-    font-variant-numeric: normal;
-    letter-spacing: 0;
-    color: var(--fg-faint);
-    text-align: right;
-    padding-top: 1px;
 }
 /* Rules, not a dashed box — print sets information between rules */
 html[data-theme="light"] .stack-line {
@@ -1070,30 +967,6 @@ html[data-theme="light"] .stack-line {
     border-radius: 0;
     padding: 16px 2px 18px;
 }
-html[data-theme="light"] .footer {
-    font-family: var(--font-display);
-    font-size: 13px;
-    text-transform: none;
-    letter-spacing: 0;
-}
-/* The nav reads as a contents list, not a machine index.
-   Set tighter than the mono nav it replaces: the serif runs at a larger
-   size, so the rows have to give the space back or the sidebar (a pinned
-   100vh column) pushes the contact row below the fold. */
-html[data-theme="light"] .nav-item a {
-    font-family: var(--font-display);
-    font-size: 14.5px;
-    font-weight: 500;
-    text-transform: none;
-    letter-spacing: 0.01em;
-    padding: 5px 0;
-}
-html[data-theme="light"] .nav-list { gap: 4px; }
-/* The masthead rule already separates the name, so the heading needs less below it */
-html[data-theme="light"] .intro h1 { margin-bottom: 8px; }
-html[data-theme="light"] .intro h1::after { margin-top: 9px; }
-html[data-theme="light"] .intro .role { font-size: 18px; margin-bottom: 14px; }
-html[data-theme="light"] .intro-socials { margin-top: 20px; }
 /* Heavier section rules — print sets its sections off with real rules */
 html[data-theme="light"] .section {
     border-bottom-width: 2px;
@@ -1115,26 +988,18 @@ html[data-theme="light"] .inkl-niveau {
 /* Print has a colour bar, not LEDs: the version swatches are squares */
 html[data-theme="light"] .version-dots i,
 html[data-theme="light"] .version-dot { border-radius: 0; }
-html[data-theme="light"] .versions .entry-side::before { content: counter(version) "."; }
 html[data-theme="light"] .version-thumb { border-radius: 2px; }
 
-/* ---------- DARK: technical instrument ---------- */
-html[data-theme="dark"] .featured .badges {
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 11px;
-}
 
 /* ---------- Short screens: the pinned sidebar fits one screen, no scrollbar of its own ----------
    Its content is ~850px tall. Below that, tighten the vertical rhythm first (after the theme rules,
    so it wins over them); where even that doesn't fit, the sidebar scrolls with the page. */
 @media (min-width: 1024px) and (max-height: 880px) {
-    .intro { padding: 32px 0 16px; }
+    .intro { padding: 28px 0 12px; }
     .launch-pill { margin-bottom: 14px; }
-    .cta-group { margin-bottom: 18px; }
+    .cta-group { margin-bottom: 12px; }
     .nav { padding-top: 4px; }
-    .nav-item a { padding: 6px 0; }
-    html[data-theme="light"] .nav-item a { padding: 4px 0; }
+    .nav-item a { padding: 4px 0; }
     .intro-socials,
     html[data-theme="light"] .intro-socials { margin-top: 14px; }
 }
@@ -1226,8 +1091,8 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
    plain-Dutch personalization content + staggered reveal
    ============================================================ */
 .inkl-headline {
-    font-size: 0.82rem;
-    line-height: 1.5;
+    font-size: 15px;
+    line-height: 1.45;
     color: var(--d-fg);
     font-weight: 500;
     opacity: 0;
@@ -1236,16 +1101,14 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
 .inkl-jargon { color: var(--d-blue); font-weight: 600; }
 .inkl-source {
     margin-top: auto;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 12px;
     color: var(--d-fg-muted);
     opacity: 0;
     transform: translateY(6px);
 }
 .inkl-feed { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
 .inkl-feed li {
-    font-size: 0.66rem; color: var(--d-fg-muted);
+    font-size: 13px; color: var(--d-fg-muted);
     padding: 4px 8px; border-radius: 5px;
     background: var(--d-surface-soft); border: 1px solid var(--d-border);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1257,8 +1120,7 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
 .mail-feed li b { color: var(--d-fg); font-weight: 600; }
 .inkl-niveaus { display: flex; gap: 4px; margin-bottom: 9px; }
 .inkl-niveau {
-    font-size: 0.56rem; font-weight: 600;
-    letter-spacing: 0.05em;
+    font-size: 12px; font-weight: 500;
     padding: 2px 7px; border-radius: 3px;
     color: var(--d-fg-muted);
     background: var(--d-surface-soft); border: 1px solid var(--d-border);
@@ -1275,12 +1137,12 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
     opacity: 0; transform: translateY(8px);
 }
 .inkl-card-vak {
-    font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    font-size: 12px; font-weight: 600; 
     color: var(--d-blue); margin-bottom: 2px;
 }
-.inkl-card-title { font-size: 0.73rem; font-weight: 600; color: var(--d-fg); margin-bottom: 1px; }
-.inkl-card-body { font-size: 0.65rem; line-height: 1.45; color: var(--d-fg-soft); }
-.inkl-meta { margin-top: 9px; padding: 0 2px; font-size: 0.62rem; color: var(--d-fg-muted); opacity: 0; transform: translateY(6px); }
+.inkl-card-title { font-size: 14px; font-weight: 600; color: var(--d-fg); margin-bottom: 1px; }
+.inkl-card-body { font-size: 13px; line-height: 1.45; color: var(--d-fg-soft); }
+.inkl-meta { margin-top: 9px; padding: 0 2px; font-size: 12px; color: var(--d-fg-muted); opacity: 0; transform: translateY(6px); }
 
 @keyframes inklIn { to { opacity: 1; transform: translateY(0); } }
 .demo-frame.is-running .inkl-headline { animation: inklIn 360ms ease-out 200ms forwards; }
@@ -1293,18 +1155,11 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
     .inkl-headline, .inkl-source, .inkl-card, .inkl-meta, .inkl-feed li { opacity: 1; transform: none; animation: none !important; }
 }
 /* ============================================================
-   Phones: nothing smaller than 11px, and tap targets of at least 24px
+   Phones: tap targets of at least 24px
    ============================================================ */
 .newsletter input { min-width: 0; }
 .launch-pill { min-height: 28px; }
 .footer-link { display: inline-block; padding-block: 5px; }
-@media (max-width: 720px) {
-    .section-label { font-size: 11px; }
-    .demo-pane-badge, .demo-connector-label, .demo-line-scheme,
-    .demo-total-label, .demo-meta, .inkl-source, .inkl-niveau,
-    .inkl-card-vak, .inkl-meta { font-size: 11px; }
-    .inkl-feed li, .inkl-card-body { font-size: 12px; }
-}
 /* Phones, dark: the sticky section label floats above the light as a small card, level with the theme
    button, instead of a solid band of page colour fading into the light */
 @media (max-width: 1023px) {
@@ -1410,9 +1265,9 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
             <h2>
                 <a class="link-ext" href="https://inklaretaal.nl" target="_blank" rel="noopener noreferrer"><img class="brand-mark brand-mark--invert" src="images/logo-inklaretaal.png" width="71" height="88" alt="" aria-hidden="true">inklaretaal</a>
             </h2>
-            <p class="lede">inklaretaal takes the same week's AI news and rewrites it in plain Dutch — tuned to your profession and reading level. One agentic gather pass builds the week's corpus; a per-reader pass then personalizes it across <span class="num">15</span> professions and <span class="num">3</span> depth levels.</p>
+            <p class="lede">inklaretaal takes the same week's AI news and rewrites it in plain Dutch — tuned to your profession and reading level. One agentic gather pass builds the week's corpus; a per-reader pass then personalizes it across <span>15</span> professions and <span>3</span> depth levels.</p>
             <p class="badges">
-                <span>·</span> <strong>Co-founder</strong>
+                <strong>Co-founder</strong>
                 <span>·</span> <strong>Live product</strong>
                 <span>·</span> <strong>Paying subscribers</strong>
             </p>
@@ -1425,7 +1280,7 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
                         <span class="demo-pane-title">AI-nieuws</span>
                         <span class="demo-pane-badge">in</span>
                     </header>
-                    <p class="inkl-headline">"OpenAI lanceert <span class="inkl-jargon">GPT-4o</span> — een <span class="inkl-jargon">multimodaal</span> model met realtime <span class="inkl-jargon">vision-capaciteiten</span>."</p>
+                    <p class="inkl-headline">"Nieuw <span class="inkl-jargon">frontier-model</span> is <span class="inkl-jargon">multimodaal</span>, met realtime <span class="inkl-jargon">vision</span> en <span class="inkl-jargon">speech-to-text</span>."</p>
                     <ul class="inkl-feed">
                         <li data-stagger="0">Anthropic brengt nieuwe Claude-versie uit</li>
                         <li data-stagger="1">Google DeepMind toont agent voor planning</li>
@@ -1475,7 +1330,7 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
                 </div></li>
                 <li><div>
                     <h3>Personalization at scale</h3>
-                    <p>A per-reader pass rewrites the corpus across <span class="num">15</span> professions and <span class="num">3</span> levels. Base + corpus are <strong>prompt-cached</strong>, so cost scales with readers, not tokens.</p>
+                    <p>A per-reader pass rewrites the corpus across <span>15</span> professions and <span>3</span> levels. Base + corpus are <strong>prompt-cached</strong>, so cost scales with readers, not tokens.</p>
                 </div></li>
                 <li><div>
                     <h3>Idempotent delivery</h3>
@@ -1499,9 +1354,9 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
             <h2>
                 <a class="link-ext" href="https://www.subsidiematch.com" target="_blank" rel="noopener noreferrer"><img class="brand-mark" src="images/logo-subsidiematch.png" width="65" height="88" alt="" aria-hidden="true">SubsidieMatch</a>
             </h2>
-            <p class="lede">SubsidieMatch reads Dutch contractor quotes, extracts equipment with Claude Vision, matches against <span class="num">7,729</span> RVO subsidy codes, and returns exact meldcodes and amounts in about <span class="num">30</span> seconds.</p>
+            <p class="lede">SubsidieMatch reads Dutch contractor quotes, extracts equipment with Claude Vision, matches against <span>7,729</span> RVO subsidy codes, and returns exact meldcodes and amounts in about <span>30</span> seconds.</p>
             <p class="badges">
-                <span>·</span> <strong>Solo founder</strong>
+                <strong>Solo founder</strong>
                 <span>·</span> <strong>Live product</strong>
                 <span>·</span> <strong>Paid usage</strong>
             </p>
@@ -1543,11 +1398,11 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
             <ol class="dive-list">
                 <li><div>
                     <h3>PDF Vision Extraction</h3>
-                    <p>Same PDF must always return same matches. Solved with <span class="num">SHA-256</span> content hashing + version-pinned prompts. <strong>Bit-for-bit reproducible.</strong></p>
+                    <p>Same PDF must always return same matches. Solved with <span>SHA-256</span> content hashing + version-pinned prompts. <strong>Bit-for-bit reproducible.</strong></p>
                 </div></li>
                 <li><div>
                     <h3>Subsidy Matching</h3>
-                    <p><span class="num">7,729</span> meldcodes, hundreds of brands. Predicted <span class="num">€ 7,172</span> on a real quote; RVO paid <span class="num">€ 7,856</span>. <strong>91.3% accuracy on first production run.</strong></p>
+                    <p><span>7,729</span> meldcodes, hundreds of brands. Predicted <span>€ 7,172</span> on a real quote; RVO paid <span>€ 7,856</span>. <strong>91.3% accuracy on first production run.</strong></p>
                 </div></li>
                 <li><div>
                     <h3>WBSO Quickscan</h3>
@@ -1555,7 +1410,7 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
                 </div></li>
                 <li><div>
                     <h3>Arbitrage Engine</h3>
-                    <p>Found <span class="num">€ 4,664</span> in missed subsidy on a single offerte by detecting a <strong>kozijn + triple glass combination</strong> the basic matcher couldn't see.</p>
+                    <p>Found <span>€ 4,664</span> in missed subsidy on a single offerte by detecting a <strong>kozijn + triple glass combination</strong> the basic matcher couldn't see.</p>
                 </div></li>
             </ol>
 
@@ -1571,7 +1426,7 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
             <h2>AI inside a Dutch webshop</h2>
             <p class="lede">Valk AI is my one-person company: AI agents and integrations for small businesses, built on top of and in between the systems they already run. For my first client, a Dutch webshop, it started as an AI consult. Now I’m building what they chose: a customer-service agent and a platform for their orders and returns.</p>
             <p class="badges">
-                <span>·</span> <strong>Founder, Valk AI</strong>
+                <strong>Founder, Valk AI</strong>
                 <span>·</span> <strong>Client work</strong>
                 <span>·</span> <strong>In build</strong>
             </p>
@@ -1648,6 +1503,14 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
         <!-- SELECTED WORK -->
         <section class="section reveal" id="work" data-section="work">
             <p class="section-label">Selected work</p>
+            <div class="entry">
+                <div class="entry-side">GitHub · 2026</div>
+                <div class="entry-main">
+                    <h3><a class="link-ext" href="https://github.com/jaspervalk/master-copilot" target="_blank" rel="noopener noreferrer">Master Copilot</a></h3>
+                    <p>Open-source RAG app for my own master’s: ask a question and get an answer with the page it came from. Hybrid retrieval (dense and BM25, with rank fusion), an eval harness that compares retrieval runs, and generated practice questions that are kept only if code or a source check confirms the answer.</p>
+                    <div class="tags"><span class="tag">RAG</span><span class="tag">Evals</span><span class="tag">Hybrid Search</span></div>
+                </div>
+            </div>
             <div class="entry has-preview-target" data-preview="images/21-newsletter-agent.png" data-preview-position="top">
                 <span class="entry-bg" aria-hidden="true"></span>
                 <div class="entry-side">Live · 2025</div>
@@ -1727,6 +1590,13 @@ html[data-theme="dark"] .stack-line { color: #c9b5aa; }
         <!-- RESEARCH + EDUCATION -->
         <section class="section reveal" id="research" data-section="research">
             <p class="section-label">Research &amp; Education</p>
+            <div class="entry">
+                <div class="entry-side">UvA · 2026 - Now</div>
+                <div class="entry-main">
+                    <h3>MSc Data Science</h3>
+                    <p>University of Amsterdam. Applied machine learning, forecasting, and statistics, simulation and optimisation.</p>
+                </div>
+            </div>
             <div class="entry">
                 <div class="entry-side">BSc Thesis · 2025</div>
                 <div class="entry-main">
